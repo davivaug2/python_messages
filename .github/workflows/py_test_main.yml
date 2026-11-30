@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
+      
       - name: Checkout code
         uses: actions/checkout@v2
 
@@ -19,4 +20,8 @@ jobs:
           python-version: '3.10'
       
       - name: Run Python script
+        env:
+          EMAIL: ${{ secrets.EMAIL }}
+          EMAIL_PA: ${{ secrets.EMAIL_PA }}
+          EMAIL_TO : ${{ secrets.EMAIL_TO }}
         run: python main.py
