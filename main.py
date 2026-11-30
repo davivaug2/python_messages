@@ -11,7 +11,7 @@ SMTP_PORT = 465
 def main() -> None:
     sender_email = os.getenv("EMAIL")
     app_password = os.getenv("EMAIL_PA")
-    recipient_email = sender_email # os.getenv("EMAIL_TO")
+    recipient_email = os.getenv("EMAIL_TO")
 
     if not sender_email or not app_password or not recipient_email:
         raise SystemExit(
