@@ -1,0 +1,301 @@
+
+# https://docs.python.org/3/library/email.examples.html
+#https://realpython.com/python-send-email/#sending-email-in-python-using-the-email-package
+###
+# https://stackoverflow.com/questions/6270782/how-to-send-an-email-with-python
+# https://www.openpython.org/articles/python-send-email-smtplib-guide
+###
+https://pythonguides.com/send-email-using-python/
+##
+https://www.geeksforgeeks.org/python/how-to-send-beautiful-emails-in-python/
+
+
+import smtplib
+from email.message import EmailMessage
+
+EMAIL_ADDRESS = 'replace with your email address'
+EMAIL_PASSWORD = 'replace with yellow box password'
+
+msg = EmailMessage()
+msg['Subject'] = 'Subject of mail sent by Python code'
+msg['From'] = EMAIL_ADDRESS
+msg['To'] = EMAIL_ADDRESS
+msg.set_content('Content of mail sent by Python code')
+
+with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
+    smtp.login(EMAIL_ADDRESS, EMAIL_PASSWORD)
+    smtp.send_message(msg)
+
+import smtplib
+# creates SMTP session
+s = smtplib.SMTP('smtp.gmail.com', 587)
+# start TLS for security
+s.starttls()
+# Authentication
+s.login("sender_email_id", "sender_email_id_password")
+# message to be sent
+message = "Message_you_need_to_send"
+# sending the mail
+s.sendmail("sender_email_id", "receiver_email_id", message)
+# terminating the session
+s.quit()
+import smtplib
+
+# list of email_id to send the mail
+li = ["xxxxx@gmail.com", "yyyyy@gmail.com"]
+
+for dest in li:
+    s = smtplib.SMTP('smtp.gmail.com', 587)
+    s.starttls()
+    s.login("sender_email_id", "sender_email_id_password")
+    message = "Message_you_need_to_send"
+    s.sendmail("sender_email_id", dest, message)
+    s.quit()
+---
+HTML 
+import smtplib
+from email.message import EmailMessage
+
+EMAIL_ADDRESS = 'replace with your email address'
+EMAIL_PASSWORD = 'replace with yellow box password'
+
+msg = EmailMessage()
+msg['Subject'] = 'Beautiful Subject'
+msg['From'] = EMAIL_ADDRESS
+msg['To'] = EMAIL_ADDRESS
+msg.set_content('''
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <link rel="stylesheet" type="text/css" hs-webfonts="true" href="https://fonts.googleapis.com/css?family=Lato%7CLato:i,b,bi">
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style type="text/css">
+          h1{font-size:56px}
+          h2{font-size:28px;font-weight:900}
+          p{font-weight:100}
+          td{vertical-align:top}
+          #email{margin:auto;width:600px;background-color:#fff}
+        </style>
+    </head>
+    <body bgcolor="#F5F8FA" style="width: 100%; font-family:Lato, sans-serif; font-size:18px;">
+    <div id="email">
+        <table role="presentation" width="100%">
+            <tr>
+                <td bgcolor="#00A4BD" align="center" style="color: white;">
+                    <h1> Welcome!</h1>
+                </td>
+        </table>
+        <table role="presentation" border="0" cellpadding="0" cellspacing="10px" style="padding: 30px 30px 30px 60px;">
+            <tr>
+                <td>
+                    <h2>Custom stylized email</h2>
+                    <p>
+                        You can add HTML/CSS code here to stylize your emails.
+                    </p>
+                </td>
+            </tr>
+        </table>
+    </div>
+    </body>
+    </html>
+''', subtype='html')
+
+with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
+    smtp.login(EMAIL_ADDRESS, EMAIL_PASSWORD)
+    smtp.send_message(m
+########
+https://stackoverflow.com/questions/6270782/how-to-send-an-email-with-python
+# Import smtplib for the actual sending function
+import smtplib
+
+# Import the email modules we'll need
+from email.mime.text import MIMEText
+
+# Open a plain text file for reading.  For this example, assume that
+# the text file contains only ASCII characters.
+with open(textfile, 'rb') as fp:
+    # Create a text/plain message
+    msg = MIMEText(fp.read())
+
+# me == the sender's email address
+# you == the recipient's email address
+msg['Subject'] = 'The contents of %s' % textfile
+msg['From'] = me
+msg['To'] = you
+
+# Send the message via our own SMTP server, but don't include the
+# envelope header.
+s = smtplib.SMTP('localhost')
+s.sendmail(me, [you], msg.as_string())
+s.quit()
+
+For sending email to multiple destinations, you can also follow the example in the Python documentation:
+
+# Import smtplib for the actual sending function
+import smtplib
+
+# Here are the email package modules we'll need
+from email.mime.image import MIMEImage
+from email.mime.multipart import MIMEMultipart
+
+# Create the container (outer) email message.
+msg = MIMEMultipart()
+msg['Subject'] = 'Our family reunion'
+# me == the sender's email address
+# family = the list of all recipients' email addresses
+msg['From'] = me
+msg['To'] = ', '.join(family)
+msg.preamble = 'Our family reunion'
+
+# Assume we know that the image files are all in PNG format
+for file in pngfiles:
+    # Open the files in binary mode.  Let the MIMEImage class automatically
+    # guess the specific image type.
+    with open(file, 'rb') as fp:
+        img = MIMEImage(fp.read())
+    msg.attach(img)
+
+# Send the email via our own SMTP server.
+s = smtplib.SMTP('localhost')
+s.sendmail(me, family, msg.as_string())
+s.quit()
+#
+https://www.openpython.org/articles/python-send-email-smtplib-guide
+import smtplib
+import os
+from email.mime.text import MIMEText
+
+smtp_user = os.environ["EMAIL_USER"]
+smtp_pass = os.environ["EMAIL_PASS"]
+
+msg = MIMEText("Hello from Python!")
+msg["Subject"] = "Test email"
+msg["From"] = smtp_user
+msg["To"] = "recipient@example.com"
+
+with smtplib.SMTP("smtp.gmail.com", 587) as server:
+    server.starttls()
+    server.login(smtp_user, smtp_pass)
+    server.send_message(msg)
+
+print("Email sent.")
+
+##########
+
+import yagmail
+
+receiver = "your@gmail.com"
+body = "Hello there from Yagmail"
+filename = "document.pdf"
+
+yag = yagmail.SMTP("my@gmail.com")
+yag.send(
+    to=receiver,
+    subject="Yagmail test with attachment",
+    contents=[body, filename],
+)
+from send_msg import send
+from email.message import EmailMessage
+
+sender_email = "my@gmail.com"
+receiver_email = "your@gmail.com"
+
+# Build Email Message
+msg = EmailMessage()
+msg["to"] = receiver_email
+msg["from"] = sender_email
+msg["subject"] = "Test Message"
+msg.set_content("This is a test message")
+
+# Send message
+send(msg, sender_email)
+###
+# https://www.tutorialspoint.com/python/python_sending_email.htm
+
+A_i 
+import smtplib
+import ssl
+from email.message import EmailMessage
+
+# Email settings
+smtp_server = "smtp.gmail.com"   # Change for your provider
+smtp_port = 587                  # 587 for STARTTLS
+sender_email = "your_email@gmail.com"
+sender_password = "your_app_password"  # Use an app password, not your normal password
+receiver_email = "recipient@example.com"
+
+# Build the message
+msg = EmailMessage()
+msg["Subject"] = "Test email from Python"
+msg["From"] = sender_email
+msg["To"] = receiver_email
+msg.set_content("Hello!\n\nThis email was sent using a Python program.")
+
+# Send the email
+context = ssl.create_default_context()
+with smtplib.SMTP(smtp_server, smtp_port) as server:
+    server.starttls(context=context)
+    server.login(sender_email, sender_password)
+    server.send_message(msg)
+
+print("Email sent successfully!")
+#
+https://pythonguides.com/send-email-using-python/
+import smtplib
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
+
+smtp_server = 'smtp.gmail.com' 
+port = 587
+sender_email = 'john.doe@gmail.com'
+password = 'your_app_password'
+
+receiver_email = 'jane.smith@example.com'
+message = MIMEMultipart()
+message['From'] = sender_email
+message['To'] = receiver_email
+message['Subject'] = 'Test Email'
+
+body = 'This is a test email sent from Python.'
+message.attach(MIMEText(body, 'plain'))
+
+server = smtplib.SMTP(smtp_server, port)
+server.starttls()
+server.login(sender_email, password)
+server.send_message(message)
+server.quit()
+
+from email.mime.base import MIMEBase
+from email import encoders
+
+filename = 'document.pdf'
+with open(filename, 'rb') as attachment:
+    mimetype = 'application/pdf'
+    attachment_name = 'document.pdf'
+
+    part = MIMEBase('application', 'octet-stream')
+    part.set_payload(attachment.read())
+    encoders.encode_base64(part)
+
+    part.add_header(
+        'Content-Disposition',
+        f'attachment; filename= {attachment_name}',
+    )
+    message.attach(part)
+
+    try:
+    server = smtplib.SMTP(smtp_server, port)
+    server.starttls()
+    server.login(sender_email, password)
+    server.send_message(message)
+except smtplib.SMTPAuthenticationError:
+    print('Authentication failed. Check your username and password.')
+except smtplib.SMTPConnectError:
+    print('Failed to connect to the SMTP server.')
+except smtplib.SMTPRecipientsRefused:
+    print('One or more recipients were rejected.')
+except Exception as e:
+    print(f'An error occurred: {e}')
+finally:
+    server.quit()
